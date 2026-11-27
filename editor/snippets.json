@@ -1,0 +1,27 @@
+{
+  "instrument_zero_start": {
+    "prefix": "instrument_zero_start",
+    "body": "instrument_zero_start()",
+    "description": "Instrument Zero \u00b7 Apply a zero-offset correction only after repeated reference measurements agree within one count."
+  },
+  "instrument_zero_step": {
+    "prefix": "instrument_zero_step",
+    "body": "instrument_zero_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Instrument Zero \u00b7 Apply a zero-offset correction only after repeated reference measurements agree within one count."
+  },
+  "instrument_zero_command": {
+    "prefix": "instrument_zero_command",
+    "body": "instrument_zero_command(${1:snapshot})",
+    "description": "Instrument Zero \u00b7 Apply a zero-offset correction only after repeated reference measurements agree within one count."
+  },
+  "instrument_zero_replay": {
+    "prefix": "instrument_zero_replay",
+    "body": "instrument_zero_replay(${1:events}, ${2:values})",
+    "description": "Instrument Zero \u00b7 Apply a zero-offset correction only after repeated reference measurements agree within one count."
+  },
+  "Import instrument_zero": {
+    "prefix": "use_instrument_zero",
+    "body": "use vendor::instrument_zero::instrument_zero;",
+    "description": "Import the installed Instrument Zero module"
+  }
+}

@@ -1,0 +1,33 @@
+use std::cli;
+use vendor::instrument_zero::instrument_zero;
+
+fn main() {
+    let mut state = instrument_zero_start();
+    state = instrument_zero_step(state, "baseline", 12.0);
+    println!(instrument_zero_command(state));
+    state = instrument_zero_step(state, "confirm", 18.0);
+    println!(instrument_zero_command(state));
+    state = instrument_zero_step(state, "confirm", 17.0);
+    println!(instrument_zero_command(state));
+    state = instrument_zero_step(state, "use", 0.0);
+    println!(instrument_zero_command(state));
+    println!(len(instrument_zero_step([], "bad", 0.0)));
+    println!(instrument_zero_command(instrument_zero_step(instrument_zero_start(), "unrecognized", 0.0)));
+    println!(len(instrument_zero_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "baseline");
+    events = args_push(events, "confirm");
+    events = args_push(events, "confirm");
+    events = args_push(events, "use");
+    println!(instrument_zero_command(instrument_zero_replay(events, [12, 18, 17, 0])));
+    let branch_0 = instrument_zero_step([0, 0, 0], "baseline", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && instrument_zero_command(branch_0) == "capture_reference");
+    let branch_1 = instrument_zero_step([1, 0, 0], "confirm", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && instrument_zero_command(branch_1) == "accept_offset");
+    let branch_2 = instrument_zero_step([1, 0, 0], "confirm", 2.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 2.0 && instrument_zero_command(branch_2) == "replace_reference");
+    let branch_3 = instrument_zero_step([2, 0, 0], "drift", 2.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 2.0 && instrument_zero_command(branch_3) == "recapture_reference");
+    let branch_4 = instrument_zero_step([2, 0, 0], "use", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && instrument_zero_command(branch_4) == "apply_offset");
+}

@@ -1,0 +1,28 @@
+{
+  "name": "blyx-instrument-zero",
+  "displayName": "Instrument Zero for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Apply a zero-offset correction only after repeated reference measurements agree within one count.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/instrument_zero.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-instrument-zero.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
