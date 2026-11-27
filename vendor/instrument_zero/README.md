@@ -2,7 +2,9 @@
 
 Apply a zero-offset correction only after repeated reference measurements agree within one count.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Pied avocet.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- baseline 12 confirm 18 confirm 17 use 0
 ## Try the published project
 
 ```sh
-nest demo instrument_zero@0.1.1
+nest demo instrument_zero@0.1.2
 blyxc native-run instrument_zero-demo/main.blyx
 ```
 
-Install with `nest add instrument_zero@0.1.1` and import `vendor::instrument_zero::instrument_zero`.
+Install with `nest add instrument_zero@0.1.2` and import `vendor::instrument_zero::instrument_zero`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

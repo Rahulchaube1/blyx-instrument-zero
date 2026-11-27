@@ -2,7 +2,7 @@
   "name": "blyx-instrument-zero",
   "displayName": "Instrument Zero for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Apply a zero-offset correction only after repeated reference measurements agree within one count.",
   "license": "MIT",
   "engines": {
