@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use instrument_zero;
+
+pub fn instrument_zero_verify_install() -> i64 {
+    let mut state = instrument_zero_start();
+    state = instrument_zero_step(state, "baseline", 12.0);
+    if (instrument_zero_command(state)) != "capture_reference" { return 1; }
+    state = instrument_zero_step(state, "confirm", 18.0);
+    if (instrument_zero_command(state)) != "replace_reference" { return 2; }
+    state = instrument_zero_step(state, "confirm", 17.0);
+    if (instrument_zero_command(state)) != "accept_offset" { return 3; }
+    state = instrument_zero_step(state, "use", 0.0);
+    if (instrument_zero_command(state)) != "apply_offset" { return 4; }
+    if (len(instrument_zero_step([], "bad", 0.0))) != 0 { return 5; }
+    if (instrument_zero_command(instrument_zero_step(instrument_zero_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(instrument_zero_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "baseline");
+    events = args_push(events, "confirm");
+    events = args_push(events, "confirm");
+    events = args_push(events, "use");
+    if (instrument_zero_command(instrument_zero_replay(events, [12, 18, 17, 0]))) != "apply_offset" { return 8; }
+    let branch_0 = instrument_zero_step([0, 0, 0], "baseline", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && instrument_zero_command(branch_0) == "capture_reference") != true { return 9; }
+    let branch_1 = instrument_zero_step([1, 0, 0], "confirm", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && instrument_zero_command(branch_1) == "accept_offset") != true { return 10; }
+    let branch_2 = instrument_zero_step([1, 0, 0], "confirm", 2.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 2.0 && instrument_zero_command(branch_2) == "replace_reference") != true { return 11; }
+    let branch_3 = instrument_zero_step([2, 0, 0], "drift", 2.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 2.0 && instrument_zero_command(branch_3) == "recapture_reference") != true { return 12; }
+    let branch_4 = instrument_zero_step([2, 0, 0], "use", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && instrument_zero_command(branch_4) == "apply_offset") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn instrument_zero_check_name(code: i64) -> str {
+    if code == 1 { return "baseline 12.0: capture_reference"; }
+    if code == 2 { return "confirm 18.0: replace_reference"; }
+    if code == 3 { return "confirm 17.0: accept_offset"; }
+    if code == 4 { return "use 0.0: apply_offset"; }
+    if code == 5 { return "len(instrument_zero_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "instrument_zero_command(instrument_zero_step(instrument_zero_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(instrument_zero_replay(args_new(), [1]))"; }
+    if code == 8 { return "instrument_zero_command(instrument_zero_replay(events, [12, 18, 17, 0]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && instrument_zero_command(branch_0) == \"capture_reference\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && instrument_zero_command(branch_1) == \"accept_offset\""; }
+    if code == 11 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 2.0 && instrument_zero_command(branch_2) == \"replace_reference\""; }
+    if code == 12 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 2.0 && instrument_zero_command(branch_3) == \"recapture_reference\""; }
+    if code == 13 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && instrument_zero_command(branch_4) == \"apply_offset\""; }
+    ""
+}
