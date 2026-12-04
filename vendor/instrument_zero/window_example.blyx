@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use instrument_zero;
+
+fn main() {
+    let initial = instrument_zero_cursor();
+    let first = instrument_zero_replay_window(initial, 0, args_push(args_new(), "baseline"), [12.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "baseline"), "confirm"), "confirm"), "use");
+    let values = [12.0, 18.0, 17.0, 0.0];
+    let finished = instrument_zero_replay_window(first, 0, remaining, values);
+    let repeated = instrument_zero_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(instrument_zero_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
