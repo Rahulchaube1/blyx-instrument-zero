@@ -33,4 +33,11 @@ fn main() {
     if at(instrument_zero_replay_window(initial, 9007199254740991, remaining, values), 0) != 3.0 { process_exit(8); }
     if at(instrument_zero_replay_window(first, 0, args_new(), [0]), 0) != 3.0 { process_exit(9); }
     if len(instrument_zero_replay_window([4, 0, 0, 0, 0], 0, remaining, values)) != 0 { process_exit(10); }
+
+    // A recognized command number alone cannot validate a restored state.
+    if instrument_zero_command([-1, 0, 1]) != "invalid" { process_exit(41); }
+    if instrument_zero_command([0, -1, 1]) != "invalid" { process_exit(42); }
+    if instrument_zero_command([0, 0.5, 1]) != "invalid" { process_exit(43); }
+    if instrument_zero_command([0, 0, 0.5]) != "invalid" { process_exit(44); }
+    if instrument_zero_command(instrument_zero_start()) != "reject" { process_exit(45); }
 }
